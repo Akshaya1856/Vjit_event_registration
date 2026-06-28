@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VJIT - Online College Event Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 font-sans min-h-screen flex flex-col justify-between">
+
+    <header class="bg-white shadow-sm border-b border-gray-200 py-4 px-6 text-center">
+        <h1 class="text-xl font-bold text-red-700 tracking-wide">VIDYA JYOTHI INSTITUTE OF TECHNOLOGY</h1>
+        <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Department of Computer Science of Engineering</p>
+        <p class="text-sm font-semibold text-gray-700 mt-2 bg-gray-100 inline-block px-3 py-1 rounded-full">Online College Event Registration Form</p>
+    </header>
+
+    <main class="max-w-2xl w-full mx-auto my-8 bg-white p-8 rounded-xl shadow-md border border-gray-100 flex-grow">
+        
+        <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-100">
+            <div id="step1-badge" class="flex items-center space-x-2 text-sm font-semibold text-red-600">
+                <span class="w-7 h-7 bg-red-100 rounded-full flex items-center justify-center text-xs">1</span>
+                <span>Registration</span>
+            </div>
+            <div class="w-12 h-0.5 bg-gray-200"></div>
+            <div id="step2-badge" class="flex items-center space-x-2 text-sm font-semibold text-gray-400">
+                <span class="w-7 h-7 bg-gray-100 rounded-full flex items-center justify-center text-xs">2</span>
+                <span>Payment</span>
+            </div>
+            <div class="w-12 h-0.5 bg-gray-200"></div>
+            <div id="step3-badge" class="flex items-center space-x-2 text-sm font-semibold text-gray-400">
+                <span class="w-7 h-7 bg-gray-100 rounded-full flex items-center justify-center text-xs">3</span>
+                <span>Certificate</span>
+            </div>
+        </div>
+
+        <div id="step1" class="step-content active">
+            <h2 class="text-lg font-bold text-gray-800 mb-6">Student Information</h2>
+            <form id="regForm" class="space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Full Name</label>
+                        <input type="text" id="studentName" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Roll / Hall Ticket No.</label>
+                        <input type="text" id="rollNo" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none placeholder-gray-400" placeholder="e.g., 24911A67A2">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Branch</label>
+                        <select id="branch" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none bg-white">
+                            <option value="">Select Branch</option>
+                            <option value="cse-aiml">CSE (AI & ML)</option>
+                            <option value="cse-ds">CSE (Data Science)</option>
+                            <option value="it">Information Technology (IT)</option>
+                            <option value="ece">ECE</option>
+                            <option value="eee">EEE</option>
+                            <option value="civil">Civil Engineering</option>
+                            <option value="mechanical">Mechanical Engineering</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Phone Number</label>
+                        <input type="tel" id="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">College Email ID</label>
+                    <input type="email" id="email" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                </div>
+
+                <div class="border-t border-gray-100 pt-4">
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-3">Select Events</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-center justify-between p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <input type="checkbox" name="events" value="technical" data-fee="200" class="w-4 h-4 text-red-600 focus:ring-red-500 border-gray-300 rounded">
+                                <span class="text-sm font-medium text-gray-700">Technical Events</span>
+                            </div>
+                            <span class="text-xs font-bold text-gray-500">₹200</span>
+                        </label>
+                        <label class="flex items-center justify-between p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <input type="checkbox" name="events" value="cultural" data-fee="150" class="w-4 h-4 text-red-600 focus:ring-red-500 border-gray-300 rounded">
+                                <span class="text-sm font-medium text-gray-700">Cultural Events</span>
+                            </div>
+                            <span class="text-xs font-bold text-gray-500">₹150</span>
+                        </label>
+                        <label class="flex items-center justify-between p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <input type="checkbox" name="events" value="sports" data-fee="100" class="w-4 h-4 text-red-600 focus:ring-red-500 border-gray-300 rounded">
+                                <span class="text-sm font-medium text-gray-700">Sports Events</span>
+                            </div>
+                            <span class="text-xs font-bold text-gray-500">₹100</span>
+                        </label>
+                        <label class="flex items-center justify-between p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition">
+                            <div class="flex items-center space-x-3">
+                                <input type="checkbox" name="events" value="non-tech" data-fee="120" class="w-4 h-4 text-red-600 focus:ring-red-500 border-gray-300 rounded">
+                                <span class="text-sm font-medium text-gray-700">Non-Tech Events</span>
+                            </div>
+                            <span class="text-xs font-bold text-gray-500">₹120</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-red-700 hover:bg-red-800 text-white font-medium py-3 rounded-lg shadow transition mt-4 text-sm">
+                    REGISTER & PROCEED TO PAYMENT
+                </button>
+            </form>
+        </div>
+
+        <div id="step2" class="step-content">
+            <h2 class="text-lg font-bold text-gray-800 mb-2">Secure Payment Gateway</h2>
+            <p class="text-xs text-gray-500 mb-6">Scan the QR code below using any UPI app to complete registration.</p>
+            
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 text-center max-w-sm mx-auto space-y-4">
+                <div class="text-sm text-gray-600">Total Amount Due:</div>
+                <div id="totalAmountDisplay" class="text-3xl font-extrabold text-gray-900">₹0.00</div>
+                <div class="bg-white border-2 border-dashed border-gray-200 rounded-lg p-4 inline-block mx-auto">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=vjit@upi&pn=VJIT%20Events" alt="UPI QR" class="w-44 h-44 mx-auto">
+                </div>
+                <div class="text-xs text-gray-500">UPI ID: <span class="text-gray-800 font-semibold">vjit@upi</span></div>
+            </div>
+
+            <div class="mt-8 flex space-x-4">
+                <button type="button" id="backBtn" class="w-1/3 border border-gray-300 text-gray-700 py-2.5 rounded-lg text-sm transition">Back</button>
+                <button type="button" id="verifyPayBtn" class="w-2/3 bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 rounded-lg text-sm shadow transition">I HAVE PAID (VERIFY)</button>
+            </div>
+        </div>
+
+        <div id="step3" class="step-content">
+            <div class="text-center space-y-3 mb-6">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+                <h2 class="text-xl font-bold text-gray-800">Registration Confirmed!</h2>
+                <p class="text-sm text-gray-500">Your payment has been verified. Below are your participation certificates.</p>
+            </div>
+
+            <div class="border border-amber-100 bg-amber-50 rounded-lg p-4 mb-6 text-xs text-amber-800">
+                <strong>Note:</strong> Certificates unlock automatically after the event concludes.
+            </div>
+
+            <div id="certificateContainer" class="space-y-3"></div>
+        </div>
+
+        <div id="certificateModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-2xl max-w-2xl w-full border border-gray-100 relative">
+                <button onclick="closeCertificate()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 font-bold text-xl">&times;</button>
+                
+                <div class="border-4 double border-amber-800 p-6 text-center bg-stone-50/50 rounded-lg shadow-inner relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 text-stone-200/40 font-bold text-9xl select-none uppercase tracking-tighter">VJIT</div>
+                    
+                    <h3 class="text-xs uppercase tracking-widest text-amber-900 font-bold mb-1">Vidya Jyothi Institute of Technology</h3>
+                    <p class="text-[9px] uppercase tracking-wider text-gray-500 mb-6">Aziz Nagar Gate, C.B. Post, Hyderabad-500075</p>
+                    
+                    <h2 class="font-serif text-3xl font-semibold text-gray-800 italic mb-2">Certificate of Participation</h2>
+                    <p class="text-xs text-gray-500 mb-6">This document proudly certifies that</p>
+                    
+                    <h4 id="certStudentName" class="text-xl font-bold font-mono border-b border-gray-300 inline-block px-6 pb-1 text-gray-900">M. Akshaya Reddy</h4>
+                    <p id="certRollNo" class="text-xs text-gray-500 mt-1 mb-6">Roll No: 24911A67A2</p>
+                    
+                    <p class="text-xs text-gray-600 max-w-md mx-auto leading-relaxed">
+                        has successfully registered for and actively completed all criteria for the 
+                        <strong id="certEventName" class="text-red-700">Technical Events</strong> category during the Academic Year 2025-26.
+                    </p>
+                    
+                    <div class="flex justify-between items-center mt-12 px-6">
+                        <div class="text-center">
+                            <div class="font-serif italic text-xs text-gray-700 border-b border-gray-300 w-24 pb-1 mx-auto">M. Swapna</div>
+                            <p class="text-[10px] uppercase text-gray-400 mt-1">Internal Guide</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-serif italic text-xs text-gray-700 border-b border-gray-300 w-24 pb-1 mx-auto">R&D Coord.</div>
+                            <p class="text-[10px] uppercase text-gray-400 mt-1">Verified Gate</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="window.print()" class="w-full mt-5 bg-stone-900 hover:bg-stone-800 text-white font-medium py-2.5 rounded-lg text-sm shadow transition tracking-wide">
+                    🖨️ PRINT / SAVE AS PDF
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-100 border-t border-gray-200 text-center py-4 text-xs text-gray-500">
+        &copy; 2026 Vidya Jyothi Institute of Technology. All Rights Reserved.
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

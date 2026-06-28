@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VJIT Admin - Secure Terminal Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white font-sans min-h-screen flex items-center justify-center p-4">
+
+    <div id="loginCard" class="max-w-md w-full bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-2xl transition duration-300">
+        <div class="text-center mb-6">
+            <span class="text-3xl">🔒</span>
+            <h1 class="text-lg font-mono font-bold tracking-wide text-amber-400 mt-2">VJIT ADMIN TERMINAL</h1>
+            <p class="text-xs text-slate-400 mt-1">Authorized personnel only. Please sign in.</p>
+        </div>
+
+        <form id="loginForm" onsubmit="handleAdminLogin(event)" class="space-y-4">
+            <div>
+                <label class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Username</label>
+                <input type="text" id="adminUsername" required class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-amber-500 transition">
+            </div>
+            <div>
+                <label class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Password</label>
+                <input type="password" id="adminPassword" required class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-amber-500 transition">
+            </div>
+            <div id="loginError" class="text-xs text-red-400 font-medium hidden">❌ Invalid username or password!</div>
+            <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2.5 rounded-lg text-xs tracking-wider font-mono transition">
+                AUTHENTICATE
+            </button>
+        </form>
+    </div>
+
+    <section id="adminContent" class="hidden max-w-5xl w-full bg-slate-900 p-6 md:p-8 rounded-2xl shadow-2xl border border-slate-800 animate-fade-in">
+        
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4 border-b border-slate-800 pb-5">
+            <div>
+                <h1 class="text-xl font-mono font-bold tracking-wide text-amber-400">🔒 VJIT ADMIN CENTRAL CONTROL</h1>
+                <p class="text-xs text-slate-400 mt-0.5">Session Token Verified (LocalStorage Environment)</p>
+            </div>
+            <div class="flex space-x-3">
+                <button onclick="logoutAdmin()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-3 py-2 rounded-lg font-medium border border-slate-700 transition">
+                    Logout Terminal
+                </button>
+                <button onclick="clearDatabase()" class="bg-red-950 hover:bg-red-900 text-red-400 text-xs px-3 py-2 rounded-lg font-medium border border-red-900 transition">
+                    Reset All Records
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-slate-800/40 border border-slate-800 p-4 rounded-xl">
+                <p class="text-xs text-slate-400 uppercase tracking-wider font-mono">Total Signed Up</p>
+                <p id="countTotal" class="text-2xl font-bold text-white mt-1">0</p>
+            </div>
+            <div class="bg-slate-800/40 border border-slate-800 p-4 rounded-xl">
+                <p class="text-xs text-slate-400 uppercase tracking-wider font-mono">Verified Payments</p>
+                <p id="countPaid" class="text-2xl font-bold text-emerald-400 mt-1">0</p>
+            </div>
+            <div class="bg-slate-800/40 border border-slate-800 p-4 rounded-xl">
+                <p class="text-xs text-slate-400 uppercase tracking-wider font-mono">Pending Balance</p>
+                <p id="countPending" class="text-2xl font-bold text-amber-500 mt-1">0</p>
+            </div>
+            <div class="bg-slate-800/40 border border-slate-800 p-4 rounded-xl">
+                <p class="text-xs text-slate-400 uppercase tracking-wider font-mono">Total Collection</p>
+                <p id="countRevenue" class="text-2xl font-bold text-indigo-400 mt-1">₹0</p>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/40">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-800/60 text-slate-300 uppercase font-mono tracking-wider text-[10px] border-b border-slate-800">
+                    <tr>
+                        <th class="p-4">Student Details</th>
+                        <th class="p-4">Hall Ticket No.</th>
+                        <th class="p-4">Branch</th>
+                        <th class="p-4">Registered Events</th>
+                        <th class="p-4">Payment Status</th>
+                        <th class="p-4">Cert. Status</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody" class="divide-y divide-slate-800 font-sans text-slate-300">
+                    </tbody>
+            </table>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+
+    <script>
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUsername').value;
+            const pass = document.getElementById('adminPassword').value;
+            const errorMsg = document.getElementById('loginError');
+
+            // Set your custom project credentials here
+            if (user === "vjitadmin" && pass === "vjit2026") {
+                errorMsg.classList.add('hidden');
+                
+                // Hide login card and show database console grid layout
+                document.getElementById('loginCard').classList.add('hidden');
+                
+                const adminContent = document.getElementById('adminContent');
+                adminContent.classList.remove('hidden');
+                
+                // Adjust screen wrapper style away from centering layout card
+                document.body.className = "bg-slate-950 text-white font-sans min-h-screen p-6 md:p-12 block";
+                
+                // Call table compiler logic
+                renderAdminTable();
+            } else {
+                errorMsg.classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            // Revert back views
+            document.getElementById('loginForm').reset();
+            document.getElementById('adminContent').classList.add('hidden');
+            document.getElementById('loginCard').classList.remove('hidden');
+            document.body.className = "bg-slate-950 text-white font-sans min-h-screen flex items-center justify-center p-4";
+        }
+    </script>
+</body>
+</html>
